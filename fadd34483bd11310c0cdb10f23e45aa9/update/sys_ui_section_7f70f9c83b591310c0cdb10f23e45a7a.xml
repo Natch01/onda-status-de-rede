@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="" section_id="7f70f9c83b591310c0cdb10f23e45a7a" sys_domain="global" table="x_1863045_onda_sta_cmdb_ci_erb" version="3" view="certification">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:27</sys_created_on>
+            <sys_id>f370f9c83b591310c0cdb10f23e45a83</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="d62ead22df100100cd7da5f59bf26356">7f70f9c83b591310c0cdb10f23e45a7a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:27</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>name</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:27</sys_created_on>
+            <sys_id>7f70f9c83b591310c0cdb10f23e45a81</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="d62ead22df100100cd7da5f59bf26356">7f70f9c83b591310c0cdb10f23e45a7a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:27</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>asset_tag</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:27</sys_created_on>
+            <sys_id>b370f9c83b591310c0cdb10f23e45a81</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="d62ead22df100100cd7da5f59bf26356">7f70f9c83b591310c0cdb10f23e45a7a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:27</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>manufacturer</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:27</sys_created_on>
+            <sys_id>7770f9c83b591310c0cdb10f23e45a7c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="d62ead22df100100cd7da5f59bf26356">7f70f9c83b591310c0cdb10f23e45a7a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:27</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>asset</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:27</sys_created_on>
+            <sys_id>3b70f9c83b591310c0cdb10f23e45a82</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="d62ead22df100100cd7da5f59bf26356">7f70f9c83b591310c0cdb10f23e45a7a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:27</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:27</sys_created_on>
+            <sys_id>f770f9c83b591310c0cdb10f23e45a80</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="d62ead22df100100cd7da5f59bf26356">7f70f9c83b591310c0cdb10f23e45a7a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:27</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>company</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:27</sys_created_on>
+            <sys_id>3f70f9c83b591310c0cdb10f23e45a7f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="d62ead22df100100cd7da5f59bf26356">7f70f9c83b591310c0cdb10f23e45a7a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:27</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>serial_number</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:27</sys_created_on>
+            <sys_id>fb70f9c83b591310c0cdb10f23e45a7d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="d62ead22df100100cd7da5f59bf26356">7f70f9c83b591310c0cdb10f23e45a7a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:27</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>model_id</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:27</sys_created_on>
+            <sys_id>3370f9c83b591310c0cdb10f23e45a7d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="d62ead22df100100cd7da5f59bf26356">7f70f9c83b591310c0cdb10f23e45a7a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:27</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>assigned_to</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:27</sys_created_on>
+            <sys_id>7370f9c83b591310c0cdb10f23e45a7f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="d62ead22df100100cd7da5f59bf26356">7f70f9c83b591310c0cdb10f23e45a7a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:27</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:27</sys_created_on>
+            <sys_id>b770f9c83b591310c0cdb10f23e45a7e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="NULL" display_value="" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="d62ead22df100100cd7da5f59bf26356">7f70f9c83b591310c0cdb10f23e45a7a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:27</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption/>
+            <header>false</header>
+            <name>x_1863045_onda_sta_cmdb_ci_erb</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:27</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>7f70f9c83b591310c0cdb10f23e45a7a</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1863045_onda_sta_cmdb_ci_erb</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+            <sys_update_name>sys_ui_section_7f70f9c83b591310c0cdb10f23e45a7a</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:27</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Compliance" name="certification">d62ead22df100100cd7da5f59bf26356</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

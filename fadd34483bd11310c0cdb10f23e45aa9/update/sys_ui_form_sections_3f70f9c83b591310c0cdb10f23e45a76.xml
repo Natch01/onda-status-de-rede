@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_form_sections form_id="3f70f9c83b591310c0cdb10f23e45a76" sys_domain="global" table="x_1863045_onda_sta_cmdb_ci_erb" version="3">
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:27</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>3370f9c83b591310c0cdb10f23e45a89</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_1863045_onda_sta_cmdb_ci_erb" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="d62ead22df100100cd7da5f59bf26356">3f70f9c83b591310c0cdb10f23e45a76</sys_ui_form>
+            <sys_ui_section caption="NULL" display_value="" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="d62ead22df100100cd7da5f59bf26356">7f70f9c83b591310c0cdb10f23e45a7a</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:27</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form_section action="INSERT_OR_UPDATE">
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:27</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>f370f9c83b591310c0cdb10f23e45a98</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_overrides/>
+            <sys_ui_form display_value="x_1863045_onda_sta_cmdb_ci_erb" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="d62ead22df100100cd7da5f59bf26356">3f70f9c83b591310c0cdb10f23e45a76</sys_ui_form>
+            <sys_ui_section caption="Configuration" display_value="Configuration" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="d62ead22df100100cd7da5f59bf26356">f770f9c83b591310c0cdb10f23e45a89</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:27</sys_updated_on>
+        </sys_ui_form_section>
+        <sys_ui_form action="INSERT_OR_UPDATE">
+            <name>x_1863045_onda_sta_cmdb_ci_erb</name>
+            <roles/>
+            <sys_class_name>sys_ui_form</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:27</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>3f70f9c83b591310c0cdb10f23e45a76</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1863045_onda_sta_cmdb_ci_erb</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+            <sys_update_name>sys_ui_form_sections_3f70f9c83b591310c0cdb10f23e45a76</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:27</sys_updated_on>
+            <sys_user/>
+            <view display_value="Compliance" name="certification">d62ead22df100100cd7da5f59bf26356</view>
+            <view_name/>
+        </sys_ui_form>
+    </sys_ui_form_sections>
+</record_update>

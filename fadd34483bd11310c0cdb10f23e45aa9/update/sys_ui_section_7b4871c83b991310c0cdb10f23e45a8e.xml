@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Discovery" section_id="7b4871c83b991310c0cdb10f23e45a8e" sys_domain="global" table="x_1863045_onda_sta_cmdb_ci_olt" version="3" view="explore_ci">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>discovery_source</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 21:27:34</sys_created_on>
+            <sys_id>b34871c83b991310c0cdb10f23e45a92</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Discovery" display_value="Discovery" name="x_1863045_onda_sta_cmdb_ci_olt" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">7b4871c83b991310c0cdb10f23e45a8e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 21:27:34</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.begin_split</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 21:27:34</sys_created_on>
+            <sys_id>734871c83b991310c0cdb10f23e45a90</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Discovery" display_value="Discovery" name="x_1863045_onda_sta_cmdb_ci_olt" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">7b4871c83b991310c0cdb10f23e45a8e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 21:27:34</sys_updated_on>
+            <sys_user/>
+            <type>.begin_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>first_discovered</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 21:27:34</sys_created_on>
+            <sys_id>7f4871c83b991310c0cdb10f23e45a92</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Discovery" display_value="Discovery" name="x_1863045_onda_sta_cmdb_ci_olt" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">7b4871c83b991310c0cdb10f23e45a8e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 21:27:34</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>correlation_id</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 21:27:34</sys_created_on>
+            <sys_id>3f4871c83b991310c0cdb10f23e45a90</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Discovery" display_value="Discovery" name="x_1863045_onda_sta_cmdb_ci_olt" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">7b4871c83b991310c0cdb10f23e45a8e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 21:27:34</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 21:27:34</sys_created_on>
+            <sys_id>3b4871c83b991310c0cdb10f23e45a93</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Discovery" display_value="Discovery" name="x_1863045_onda_sta_cmdb_ci_olt" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">7b4871c83b991310c0cdb10f23e45a8e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 21:27:34</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>last_discovered</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 21:27:34</sys_created_on>
+            <sys_id>f74871c83b991310c0cdb10f23e45a91</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Discovery" display_value="Discovery" name="x_1863045_onda_sta_cmdb_ci_olt" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">7b4871c83b991310c0cdb10f23e45a8e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 21:27:34</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>skip_sync</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 21:27:34</sys_created_on>
+            <sys_id>f34871c83b991310c0cdb10f23e45a94</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Discovery" display_value="Discovery" name="x_1863045_onda_sta_cmdb_ci_olt" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">7b4871c83b991310c0cdb10f23e45a8e</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 21:27:34</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Discovery</caption>
+            <header>false</header>
+            <name>x_1863045_onda_sta_cmdb_ci_olt</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 21:27:34</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>7b4871c83b991310c0cdb10f23e45a8e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1863045_onda_sta_cmdb_ci_olt</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+            <sys_update_name>sys_ui_section_7b4871c83b991310c0cdb10f23e45a8e</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 21:27:34</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Explore CI" name="explore_ci">3cbbb3d77f6312105872e83f4d86659e</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

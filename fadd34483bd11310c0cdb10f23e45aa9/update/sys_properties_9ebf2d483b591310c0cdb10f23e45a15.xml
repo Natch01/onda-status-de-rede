@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="INSERT_OR_UPDATE">
+        <choices/>
+        <description>ERB activity formatter fields</description>
+        <ignore_cache>false</ignore_cache>
+        <is_private>false</is_private>
+        <name>glide.ui.x_1863045_onda_sta_cmdb_ci_erb_activity.fields</name>
+        <read_roles/>
+        <suffix/>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 20:50:04</sys_created_on>
+        <sys_id>9ebf2d483b591310c0cdb10f23e45a15</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>glide.ui.x_1863045_onda_sta_cmdb_ci_erb_activity.fields</sys_name>
+        <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+        <sys_update_name>sys_properties_9ebf2d483b591310c0cdb10f23e45a15</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 20:50:04</sys_updated_on>
+        <type>string</type>
+        <value>attested_date,can_switch,operational_status,service_tag,cpu_manufacturer,sys_updated_on,allotted_electric_power_unit,first_discovered,discovery_source,u_tecnologia,due_in,can_partitionvlans,gl_account,invoice_number,sys_created_by,warranty_expiration,ram,cpu_speed,owned_by,checked_out,firmware_manufacturer,disk_space,sys_domain_path,business_unit,discovery_proto_id,maintenance_schedule,cost_center,attested_by,dns_domain,assigned,purchase_date,life_cycle_stage,short_description,managed_by,allotted_electric_power,range,firmware_version,last_discovered,can_print,ports,sys_class_name,manufacturer,cpu_count,vendor,life_cycle_stage_status,can_route,model_number,assigned_to,start_date,bandwidth,serial_number,support_group,unverified,correlation_id,attributes,asset,skip_sync,product_instance_id,most_frequent_user,device_type,attestation_score,sys_updated_by,sys_created_on,sys_domain,cpu_type,install_date,asset_tag,hardware_substatus,fqdn,change_control,internet_facing,physical_interface_count,delivery_date,hardware_status,channels,install_status,supported_by,name,subcategory,default_gateway,virtual,assignment_group,managed_by_group,can_hub,u_raio_de_cobertura_km,sys_id,po_number,checked_in,sys_class_path,mac_address,company,justification,department,snmp_sys_location,frame_identification_code,cost,comments,attestation_status,cmdb_ot_entity,sys_mod_count,monitor,model_id,ip_address,duplicate_of,cost_cc,discovery_proto_type,schedule,order_date,environment,due,attested,location,category,fault_count,lease_id</value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="delete_multiple" query="documentkey=9ebf2d483b591310c0cdb10f23e45a15"/>
+</record_update>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="cmdb_rel_type_suggest">
+    <cmdb_rel_type_suggest action="INSERT_OR_UPDATE">
+        <base_class>x_1863045_onda_sta_cmdb_ci_erb</base_class>
+        <child>false</child>
+        <cmdb_rel_type display_value="Depends on::Used by">1a9cb166f1571100a92eb60da2bce5c5</cmdb_rel_type>
+        <dependent_class>cmdb_ci_ip_router</dependent_class>
+        <parent>true</parent>
+        <relationship>parent:1a9cb166f1571100a92eb60da2bce5c5</relationship>
+        <sys_class_name>cmdb_rel_type_suggest</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 20:50:02</sys_created_on>
+        <sys_id>06bfa9483b591310c0cdb10f23e45afe</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1863045_onda_sta_cmdb_ci_erb</sys_name>
+        <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+        <sys_update_name>cmdb_rel_type_suggest_06bfa9483b591310c0cdb10f23e45afe</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 20:50:02</sys_updated_on>
+    </cmdb_rel_type_suggest>
+</record_update>

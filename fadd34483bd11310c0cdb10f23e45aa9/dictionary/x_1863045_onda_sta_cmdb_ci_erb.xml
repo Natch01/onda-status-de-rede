@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="49afedc43b591310c0cdb10f23e45a6c" extends="cmdb_ci_netgear" label="ERB" max_length="40" name="x_1863045_onda_sta_cmdb_ci_erb" type="collection">
+        <element label="Raio de cobertura (km)" max_length="40" name="u_raio_de_cobertura_km" type="decimal"/>
+        <element choice="1" label="Tecnologia" max_length="40" name="u_tecnologia" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="5G" sequence="1" value="5G"/>
+                <element inactive_on_update="false" label="4G" sequence="0" value="4G"/>
+                <element inactive_on_update="false" label="4G/5G" sequence="2" value="4G/5G"/>
+            </choice>
+        </element>
+    </element>
+</database>

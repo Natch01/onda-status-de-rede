@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update>
+    <sys_ui_section caption="Important attributes" section_id="2770b9c83b591310c0cdb10f23e45af9" sys_domain="global" table="x_1863045_onda_sta_cmdb_ci_erb" version="3" view="explore_ci">
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>manufacturer</element>
+            <position>0</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:26</sys_created_on>
+            <sys_id>2370b9c83b591310c0cdb10f23e45aff</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Important attributes" display_value="Important attributes" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">2770b9c83b591310c0cdb10f23e45af9</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:26</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>default_gateway</element>
+            <position>1</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:25</sys_created_on>
+            <sys_id>af70b9c83b591310c0cdb10f23e45afa</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Important attributes" display_value="Important attributes" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">2770b9c83b591310c0cdb10f23e45af9</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:25</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>physical_interface_count</element>
+            <position>2</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:26</sys_created_on>
+            <sys_id>a370f9c83b591310c0cdb10f23e45a0c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Important attributes" display_value="Important attributes" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">2770b9c83b591310c0cdb10f23e45af9</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:26</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>ports</element>
+            <position>3</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:25</sys_created_on>
+            <sys_id>6b70b9c83b591310c0cdb10f23e45afb</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Important attributes" display_value="Important attributes" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">2770b9c83b591310c0cdb10f23e45af9</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:25</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>ip_address</element>
+            <position>4</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:26</sys_created_on>
+            <sys_id>6f70f9c83b591310c0cdb10f23e45a0c</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Important attributes" display_value="Important attributes" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">2770b9c83b591310c0cdb10f23e45af9</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:26</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.split</element>
+            <position>5</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:25</sys_created_on>
+            <sys_id>2770b9c83b591310c0cdb10f23e45afc</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Important attributes" display_value="Important attributes" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">2770b9c83b591310c0cdb10f23e45af9</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:25</sys_updated_on>
+            <sys_user/>
+            <type>.split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>serial_number</element>
+            <position>6</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:26</sys_created_on>
+            <sys_id>2b70f9c83b591310c0cdb10f23e45a0d</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Important attributes" display_value="Important attributes" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">2770b9c83b591310c0cdb10f23e45af9</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:26</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>bandwidth</element>
+            <position>7</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:26</sys_created_on>
+            <sys_id>ef70b9c83b591310c0cdb10f23e45afc</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Important attributes" display_value="Important attributes" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">2770b9c83b591310c0cdb10f23e45af9</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:26</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>firmware_manufacturer</element>
+            <position>8</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:26</sys_created_on>
+            <sys_id>e370f9c83b591310c0cdb10f23e45a0e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Important attributes" display_value="Important attributes" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">2770b9c83b591310c0cdb10f23e45af9</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:26</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>firmware_version</element>
+            <position>9</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:26</sys_created_on>
+            <sys_id>ab70b9c83b591310c0cdb10f23e45afd</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Important attributes" display_value="Important attributes" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">2770b9c83b591310c0cdb10f23e45af9</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:26</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>ram</element>
+            <position>10</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:26</sys_created_on>
+            <sys_id>af70f9c83b591310c0cdb10f23e45a0e</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Important attributes" display_value="Important attributes" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">2770b9c83b591310c0cdb10f23e45af9</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:26</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>.end_split</element>
+            <position>11</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:26</sys_created_on>
+            <sys_id>6770b9c83b591310c0cdb10f23e45afe</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Important attributes" display_value="Important attributes" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">2770b9c83b591310c0cdb10f23e45af9</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:26</sys_updated_on>
+            <sys_user/>
+            <type>.end_split</type>
+        </sys_ui_element>
+        <sys_ui_element action="INSERT_OR_UPDATE">
+            <element>fqdn</element>
+            <position>12</position>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:26</sys_created_on>
+            <sys_id>6b70f9c83b591310c0cdb10f23e45a0f</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_ui_formatter/>
+            <sys_ui_section caption="Important attributes" display_value="Important attributes" name="x_1863045_onda_sta_cmdb_ci_erb" sys_domain="global" view="3cbbb3d77f6312105872e83f4d86659e">2770b9c83b591310c0cdb10f23e45af9</sys_ui_section>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:26</sys_updated_on>
+            <sys_user/>
+            <type/>
+        </sys_ui_element>
+        <sys_ui_section action="INSERT_OR_UPDATE">
+            <caption>Important attributes</caption>
+            <header>false</header>
+            <name>x_1863045_onda_sta_cmdb_ci_erb</name>
+            <roles/>
+            <sys_class_name>sys_ui_section</sys_class_name>
+            <sys_created_by>admin</sys_created_by>
+            <sys_created_on>2026-12-16 20:53:25</sys_created_on>
+            <sys_domain>global</sys_domain>
+            <sys_domain_path>/</sys_domain_path>
+            <sys_id>2770b9c83b591310c0cdb10f23e45af9</sys_id>
+            <sys_mod_count>0</sys_mod_count>
+            <sys_name>x_1863045_onda_sta_cmdb_ci_erb</sys_name>
+            <sys_overrides/>
+            <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+            <sys_policy/>
+            <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+            <sys_update_name>sys_ui_section_2770b9c83b591310c0cdb10f23e45af9</sys_update_name>
+            <sys_updated_by>admin</sys_updated_by>
+            <sys_updated_on>2026-12-16 20:53:25</sys_updated_on>
+            <sys_user/>
+            <title>false</title>
+            <view display_value="Explore CI" name="explore_ci">3cbbb3d77f6312105872e83f4d86659e</view>
+            <view_name/>
+        </sys_ui_section>
+    </sys_ui_section>
+</record_update>

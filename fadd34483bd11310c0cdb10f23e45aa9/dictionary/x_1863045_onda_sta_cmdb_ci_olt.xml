@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="ded62d843bd51310c0cdb10f23e45a25" extends="cmdb_ci_netgear" label="OLT" max_length="40" name="x_1863045_onda_sta_cmdb_ci_olt" type="collection">
+        <element label="Clientes atendidos" max_length="40" name="u_clientes_atendidos" type="integer"/>
+        <element label="Portas PON" max_length="40" name="u_portas_pon" type="integer"/>
+    </element>
+</database>

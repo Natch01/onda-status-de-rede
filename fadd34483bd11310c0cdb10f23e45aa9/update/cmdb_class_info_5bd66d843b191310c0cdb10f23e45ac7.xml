@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="cmdb_class_info">
+    <cmdb_class_info action="INSERT_OR_UPDATE">
+        <class>x_1863045_onda_sta_cmdb_ci_olt</class>
+        <default_model/>
+        <description>Terminal de linha óptica (OLT) que atende clientes de fibra de um bairro.</description>
+        <managed_by_group/>
+        <principal_class>false</principal_class>
+        <sys_class_name>cmdb_class_info</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 20:11:22</sys_created_on>
+        <sys_id>5bd66d843b191310c0cdb10f23e45ac7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1863045_onda_sta_cmdb_ci_olt</sys_name>
+        <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+        <sys_update_name>cmdb_class_info_5bd66d843b191310c0cdb10f23e45ac7</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 20:11:22</sys_updated_on>
+    </cmdb_class_info>
+</record_update>
