@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="INSERT_OR_UPDATE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description/>
+        <elevated_privilege>false</elevated_privilege>
+        <federated_id>5BGDEAiFyut4sxs/Vxrrd5eex13sluIH9p8yZgkJi3o=</federated_id>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>x_1863045_onda_sta.user</name>
+        <scoped_admin>false</scoped_admin>
+        <suffix>user</suffix>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 17:15:16</sys_created_on>
+        <sys_id>7b8e78883bd11310c0cdb10f23e45a48</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1863045_onda_sta.user</sys_name>
+        <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+        <sys_update_name>sys_user_role_7b8e78883bd11310c0cdb10f23e45a48</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 17:15:16</sys_updated_on>
+    </sys_user_role>
+</record_update>
