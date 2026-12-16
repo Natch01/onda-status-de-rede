@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="daa546443b1d1310c0cdb10f23e45a9b" extends="sys_import_set_row" label="Onda Import OLTs" max_length="40" name="x_1863045_onda_sta_onda_import_olts" type="collection">
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=name" label="name" max_length="40" name="u_name" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=portas_pon" label="portas_pon" max_length="40" name="u_portas_pon" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=location" label="location" max_length="40" name="u_location" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=operational_status" label="operational_status" max_length="40" name="u_operational_status" type="string"/>
+        <element attributes="edge_encryption_enabled=true,import_attribute_name=clientes_atendidos" label="clientes_atendidos" max_length="40" name="u_clientes_atendidos" type="string"/>
+    </element>
+</database>
