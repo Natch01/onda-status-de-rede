@@ -8,7 +8,7 @@ Quando um equipamento de rede cai, o NOC declara a queda com um clique. A plataf
 
 | Durante a queda | Depois da queda |
 | --- | --- |
-| ![Página de status durante a queda](docs/img/status-durante.png) | ![Página de status com todos os serviços funcionando](docs/img/status-depois.png) |
+| ![Página de status durante a queda]( DISPONIVEL NO LINKEDIN ) | ![Página de status com todos os serviços funcionando]( DISPONIVEL NO LINKEDIN ) |
 
 ---
 
@@ -52,7 +52,7 @@ NOC resolve o Major Incident
 
 ## Modelo de dados (CMDB e CSDM)
 
-![Mapa de dependências da Zona Norte](docs/img/mapa-dependencias.png)
+![Mapa de dependências da Zona Norte]( DISPONIVEL NO LINKEDIN )
 
 ```
 Serviço de negócio      Internet Fibra Residencial · Telefonia Móvel
@@ -129,7 +129,7 @@ Escopo: `x_1863045_onda_sta` (Onda Status de Rede).
 
 ## Testes automatizados (ATF)
 
-![Resultado da suíte ATF](docs/img/atf-suite.png)
+![Resultado da suíte ATF]( DISPONIVEL NO LINKEDIN )
 
 Suíte **Onda Status de Rede - Suíte completa**: 4 testes, todos aprovados. Os dados criados pelos testes são desfeitos pelo ATF no fim.
 
