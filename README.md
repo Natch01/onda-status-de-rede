@@ -8,7 +8,7 @@ Quando um equipamento de rede cai, o NOC declara a queda com um clique. A plataf
 
 | Durante a queda | Depois da queda |
 | --- | --- |
-| ![Página de status durante a queda]( DISPONIVEL NO LINKEDIN ) | ![Página de status com todos os serviços funcionando]( DISPONIVEL NO LINKEDIN ) |
+| !( DISPONIVEL NO LINKEDIN ) | ( DISPONIVEL NO LINKEDIN ) |
 
 ---
 
