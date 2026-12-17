@@ -19,6 +19,7 @@ OndaQuedaUtils.prototype = {
         this.GRUPO_NOC = 'NOC Onda';
         this.NIVEL_REGIAO = 2; // Grande São Paulo = nível 1, Zona Norte/Zona Leste = nível 2
         this.LIMITE_DEPENDENTES = 500; // trava de segurança contra relacionamentos em loop
+        this.ESTADOS_ENCERRADOS = '6,7,8'; // Resolved, Closed, Canceled: continuam active=true até fechar
     },
 
     /**
@@ -57,7 +58,7 @@ OndaQuedaUtils.prototype = {
         inc.setValue('impact', '1');
         inc.setValue('urgency', '1');
         inc.setValue('category', 'network');
-		inc.setValue('caller_id', gs.getUserID()); // quem declarou a queda
+        inc.setValue('caller_id', gs.getUserID()); // quem declarou a queda
         inc.setValue('major_incident_state', 'accepted');
         if (regiao) {
             inc.setValue('location', regiao.sysId);
@@ -78,8 +79,120 @@ OndaQuedaUtils.prototype = {
             this._adicionarCiAfetado(incSysId, afetados[i]);
         }
 
-        return this._resultado(true, true, incSysId, inc.getValue('number'), afetados.length,
-            'Major Incident ' + inc.getValue('number') + ' aberto para ' + nomeCi + '.');
+        // 6. Etapa 3 (US03): liga os chamados de clientes que já estavam abertos na região
+        var vinculados = this.vincularChamadosAbertos(incSysId);
+
+        var resultado = this._resultado(true, true, incSysId, inc.getValue('number'), afetados.length,
+            'Major Incident ' + inc.getValue('number') + ' aberto para ' + nomeCi +
+            '. Chamados de clientes vinculados: ' + vinculados + '.');
+        resultado.vinculados = vinculados;
+        return resultado;
+    },
+
+    /* ===================== Etapa 3 / US03 - vínculo dos chamados ===================== */
+
+    /**
+     * Liga um chamado de cliente ao Major Incident que afeta a região dele.
+     * Não grava o registro: quem chama decide quando salvar
+     * (a Business Rule roda antes da inserção; a varredura chama update()).
+     * @param {GlideRecord} inc - incidente aberto pelo cliente
+     * @param {GlideRecord} [mi] - Major Incident já conhecido (opcional)
+     * @returns {boolean} true se o chamado foi vinculado
+     */
+    vincularAoMajorIncident: function(inc, mi) {
+        if (inc.getValue('category') != 'network') {
+            return false; // só chamados de rede
+        }
+        if (inc.getValue('major_incident_state') == 'accepted') {
+            return false; // um Major Incident nunca vira filho de outro
+        }
+        if (!inc.parent_incident.nil()) {
+            return false; // já tem pai
+        }
+
+        var regiaoCliente = this.obterRegiao(inc.caller_id.location.toString());
+        if (!regiaoCliente) {
+            return false; // cliente sem localização: não dá para saber a região
+        }
+
+        if (mi) {
+            if (!this.obterRegioesAfetadas(mi.getUniqueValue())[regiaoCliente.sysId]) {
+                return false; // o Major Incident informado não afeta a região do cliente
+            }
+        } else {
+            mi = this.buscarMajorIncidentDaRegiao(regiaoCliente.sysId);
+            if (!mi) {
+                return false; // nenhuma queda ativa na região
+            }
+        }
+
+        inc.setValue('parent_incident', mi.getUniqueValue());
+        inc.work_notes = 'Chamado vinculado automaticamente ao Major Incident ' + mi.getValue('number') +
+            ' (queda de rede na ' + regiaoCliente.nome + ').';
+        return true;
+    },
+
+    /**
+     * Ao declarar a queda, liga os chamados de rede que já estavam abertos na região afetada.
+     * @returns {number} quantidade de chamados vinculados
+     */
+    vincularChamadosAbertos: function(miSysId) {
+        var mi = new GlideRecord('incident');
+        if (!mi.get(miSysId)) {
+            return 0;
+        }
+        var total = 0;
+        var inc = new GlideRecord('incident');
+        inc.addActiveQuery();
+        inc.addQuery('category', 'network');
+        inc.addNullQuery('parent_incident');
+        inc.addQuery('sys_id', '!=', miSysId);
+        inc.query();
+        while (inc.next()) {
+            if (this.vincularAoMajorIncident(inc, mi)) {
+                inc.update();
+                total++;
+            }
+        }
+        return total;
+    },
+
+    /**
+     * Procura um Major Incident ativo que afete a região informada (o mais antigo primeiro).
+     * @returns {GlideRecord|null}
+     */
+    buscarMajorIncidentDaRegiao: function(regiaoSysId) {
+        var mi = new GlideRecord('incident');
+        mi.addQuery('major_incident_state', 'accepted');
+        mi.addActiveQuery();
+        mi.addQuery('state', 'NOT IN', this.ESTADOS_ENCERRADOS);
+        mi.orderBy('opened_at');
+        mi.query();
+        while (mi.next()) {
+            if (this.obterRegioesAfetadas(mi.getUniqueValue())[regiaoSysId]) {
+                return mi;
+            }
+        }
+        return null;
+    },
+
+    /**
+     * Regiões afetadas por um Major Incident, calculadas a partir dos CIs afetados.
+     * Assim, uma queda no núcleo afeta todas as regiões que dependem dele.
+     * @returns {object} mapa { sysIdDaRegiao: nomeDaRegiao }
+     */
+    obterRegioesAfetadas: function(incSysId) {
+        var regioes = {};
+        var tci = new GlideRecord('task_ci');
+        tci.addQuery('task', incSysId);
+        tci.query();
+        while (tci.next()) {
+            var regiao = this.obterRegiao(tci.ci_item.location.toString());
+            if (regiao) {
+                regioes[regiao.sysId] = regiao.nome;
+            }
+        }
+        return regioes;
     },
 
     /**
@@ -140,6 +253,7 @@ OndaQuedaUtils.prototype = {
         inc.addQuery('cmdb_ci', ciSysId);
         inc.addQuery('major_incident_state', 'accepted');
         inc.addActiveQuery();
+        inc.addQuery('state', 'NOT IN', this.ESTADOS_ENCERRADOS);
         inc.setLimit(1);
         inc.query();
         return inc.next() ? inc : null;
@@ -182,13 +296,13 @@ OndaQuedaUtils.prototype = {
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-17 02:27:48</sys_created_on>
         <sys_id>eadc72cc3b915310c0cdb10f23e45a1f</sys_id>
-        <sys_mod_count>2</sys_mod_count>
+        <sys_mod_count>4</sys_mod_count>
         <sys_name>OndaQuedaUtils</sys_name>
         <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
         <sys_update_name>sys_script_include_eadc72cc3b915310c0cdb10f23e45a1f</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-17 02:53:44</sys_updated_on>
+        <sys_updated_on>2026-12-17 12:40:44</sys_updated_on>
     </sys_script_include>
 </record_update>
