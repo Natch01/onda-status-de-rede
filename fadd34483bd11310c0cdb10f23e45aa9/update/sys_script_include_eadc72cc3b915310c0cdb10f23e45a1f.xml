@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_script_include">
+    <sys_script_include action="INSERT_OR_UPDATE">
+        <access>package_private</access>
+        <active>true</active>
+        <api_name>x_1863045_onda_sta.OndaQuedaUtils</api_name>
+        <caller_access/>
+        <client_callable>false</client_callable>
+        <description>Declara a queda de um equipamento de rede, abre o Major Incident e adiciona como CIs afetados os equipamentos que dependem dele. Depois clique em Update.</description>
+        <mobile_callable>false</mobile_callable>
+        <name>OndaQuedaUtils</name>
+        <sandbox_callable>false</sandbox_callable>
+        <script><![CDATA[var OndaQuedaUtils = Class.create();
+OndaQuedaUtils.prototype = {
+
+    initialize: function() {
+        this.REL_DEPENDS_ON = 'Depends on::Used by';
+        this.STATUS_OPERATIONAL = '1';
+        this.STATUS_NON_OPERATIONAL = '2';
+        this.GRUPO_NOC = 'NOC Onda';
+        this.NIVEL_REGIAO = 2; // Grande São Paulo = nível 1, Zona Norte/Zona Leste = nível 2
+        this.LIMITE_DEPENDENTES = 500; // trava de segurança contra relacionamentos em loop
+    },
+
+    /**
+     * Declara a queda de um equipamento e abre (ou reaproveita) o Major Incident.
+     * @param {string} ciSysId - sys_id do equipamento (Network Gear ou classes filhas)
+     * @returns {object} { sucesso, criado, incidentSysId, numero, totalAfetados, mensagem }
+     */
+    declararQueda: function(ciSysId) {
+        var ci = new GlideRecord('cmdb_ci_netgear');
+        if (!ci.get(ciSysId)) {
+            return this._resultado(false, false, null, null, 0, 'Equipamento não encontrado.');
+        }
+        var nomeCi = ci.getValue('name');
+
+        // 1. Nunca abrir dois Major Incidents para o mesmo equipamento (critério de aceite da US02)
+        var existente = this._buscarMajorIncidentAtivo(ciSysId);
+        if (existente) {
+            return this._resultado(true, false, existente.getUniqueValue(), existente.getValue('number'), 0,
+                'Já existe um Major Incident ativo para ' + nomeCi + ': ' + existente.getValue('number') + '.');
+        }
+
+        // 2. Equipamento fora do ar
+        ci.setValue('operational_status', this.STATUS_NON_OPERATIONAL);
+        ci.update();
+
+        // 3. Região do equipamento (nível 2 da hierarquia de Localizações)
+        var regiao = this.obterRegiao(ci.getValue('location'));
+
+        // 4. Incidente já nasce como Major Incident, prioridade 1
+        var inc = new GlideRecord('incident');
+        inc.initialize();
+        inc.setValue('short_description', 'Queda de rede: ' + nomeCi + (regiao ? ' (' + regiao.nome + ')' : ''));
+        inc.setValue('description', 'Queda declarada pelo NOC no equipamento ' + nomeCi +
+            '. Os equipamentos que dependem dele foram adicionados como CIs afetados.');
+        inc.setValue('cmdb_ci', ciSysId);
+        inc.setValue('impact', '1');
+        inc.setValue('urgency', '1');
+        inc.setValue('category', 'network');
+		inc.setValue('caller_id', gs.getUserID()); // quem declarou a queda
+        inc.setValue('major_incident_state', 'accepted');
+        if (regiao) {
+            inc.setValue('location', regiao.sysId);
+        }
+        var grupoNoc = this._buscarGrupo(this.GRUPO_NOC);
+        if (grupoNoc) {
+            inc.setValue('assignment_group', grupoNoc);
+        }
+        var incSysId = inc.insert();
+        if (!incSysId) {
+            return this._resultado(false, false, null, null, 0, 'Não foi possível criar o incidente.');
+        }
+
+        // 5. CIs afetados: o próprio equipamento + todos que dependem dele, em qualquer nível
+        var afetados = this.obterDependentes(ciSysId);
+        afetados.unshift(ciSysId);
+        for (var i = 0; i < afetados.length; i++) {
+            this._adicionarCiAfetado(incSysId, afetados[i]);
+        }
+
+        return this._resultado(true, true, incSysId, inc.getValue('number'), afetados.length,
+            'Major Incident ' + inc.getValue('number') + ' aberto para ' + nomeCi + '.');
+    },
+
+    /**
+     * Devolve os sys_id de todos os CIs que dependem do CI informado, direta ou indiretamente.
+     * Usa os relacionamentos "Depends on::Used by": quem depende é o parent; o CI que caiu é o child.
+     * Exemplo: queda do RT-AGG-ZN-01 devolve OLT-ZN-01, OLT-ZN-02 e ERB-ZN-01.
+     */
+    obterDependentes: function(ciSysId) {
+        var visitados = {};
+        var resultado = [];
+        var fila = [ciSysId];
+        visitados[ciSysId] = true;
+
+        while (fila.length > 0 && resultado.length < this.LIMITE_DEPENDENTES) {
+            var atual = fila.shift();
+            var rel = new GlideRecord('cmdb_rel_ci');
+            rel.addQuery('child', atual);
+            rel.addQuery('type.name', this.REL_DEPENDS_ON);
+            rel.query();
+            while (rel.next()) {
+                var dependente = rel.getValue('parent');
+                if (!visitados[dependente]) {
+                    visitados[dependente] = true;
+                    resultado.push(dependente);
+                    fila.push(dependente);
+                }
+            }
+        }
+        return resultado;
+    },
+
+    /**
+     * Sobe pela hierarquia de Localizações e devolve a região (nível 2).
+     * Santana -> Zona Norte -> Grande São Paulo: devolve Zona Norte.
+     * @returns {object|null} { sysId, nome }
+     */
+    obterRegiao: function(locationSysId) {
+        if (!locationSysId) {
+            return null;
+        }
+        var cadeia = []; // do local até a raiz
+        var loc = new GlideRecord('cmn_location');
+        var atual = locationSysId;
+        var passos = 0;
+        while (atual && passos < 10 && loc.get(atual)) {
+            cadeia.push({ sysId: loc.getUniqueValue(), nome: loc.getValue('name') });
+            atual = loc.getValue('parent');
+            passos++;
+        }
+        if (cadeia.length < this.NIVEL_REGIAO) {
+            return null;
+        }
+        return cadeia[cadeia.length - this.NIVEL_REGIAO];
+    },
+
+    _buscarMajorIncidentAtivo: function(ciSysId) {
+        var inc = new GlideRecord('incident');
+        inc.addQuery('cmdb_ci', ciSysId);
+        inc.addQuery('major_incident_state', 'accepted');
+        inc.addActiveQuery();
+        inc.setLimit(1);
+        inc.query();
+        return inc.next() ? inc : null;
+    },
+
+    _adicionarCiAfetado: function(incSysId, ciSysId) {
+        var tci = new GlideRecord('task_ci');
+        tci.addQuery('task', incSysId);
+        tci.addQuery('ci_item', ciSysId);
+        tci.setLimit(1);
+        tci.query();
+        if (tci.hasNext()) {
+            return; // a plataforma já pode ter adicionado o CI principal sozinha
+        }
+        tci.initialize();
+        tci.setValue('task', incSysId);
+        tci.setValue('ci_item', ciSysId);
+        tci.insert();
+    },
+
+    _buscarGrupo: function(nome) {
+        var grupo = new GlideRecord('sys_user_group');
+        return grupo.get('name', nome) ? grupo.getUniqueValue() : null;
+    },
+
+    _resultado: function(sucesso, criado, incidentSysId, numero, totalAfetados, mensagem) {
+        return {
+            sucesso: sucesso,
+            criado: criado,
+            incidentSysId: incidentSysId,
+            numero: numero,
+            totalAfetados: totalAfetados,
+            mensagem: mensagem
+        };
+    },
+
+    type: 'OndaQuedaUtils'
+};]]></script>
+        <sys_class_name>sys_script_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 02:27:48</sys_created_on>
+        <sys_id>eadc72cc3b915310c0cdb10f23e45a1f</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>OndaQuedaUtils</sys_name>
+        <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+        <sys_policy>read</sys_policy>
+        <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+        <sys_update_name>sys_script_include_eadc72cc3b915310c0cdb10f23e45a1f</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 02:53:44</sys_updated_on>
+    </sys_script_include>
+</record_update>
