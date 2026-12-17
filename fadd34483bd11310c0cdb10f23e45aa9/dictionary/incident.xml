@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="email_client=true,hasWorkflow=true,live_feed=true,all_tables.query_hints=true" audit="true" db_object_id="b0e4363b8c5503100a22deb6dd2b4e97" extends="task" label="Incident" max_length="40" name="incident" text_index="true" type="collection">
+        <element label="Previsão de retorno" max_length="40" name="x_1863045_onda_sta_previsao_de_retorno" type="glide_date_time"/>
+        <element label="Mensagem pública" max_length="1000" name="x_1863045_onda_sta_mensagem_publica" type="string"/>
+    </element>
+</database>

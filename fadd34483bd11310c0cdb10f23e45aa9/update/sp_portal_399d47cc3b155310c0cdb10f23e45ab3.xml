@@ -11,7 +11,7 @@
         <enable_embeddables>false</enable_embeddables>
         <enable_favorites>false</enable_favorites>
         <hide_portal_name>false</hide_portal_name>
-        <homepage display_value="index">46cc384147532100ba13a5554ee49009</homepage>
+        <homepage display_value="onda_status">cef891dc3b559310c0cdb10f23e45a2a</homepage>
         <icon/>
         <inactive>false</inactive>
         <kb_knowledge_base/>
@@ -33,14 +33,14 @@
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-17 03:40:35</sys_created_on>
         <sys_id>399d47cc3b155310c0cdb10f23e45ab3</sys_id>
-        <sys_mod_count>3</sys_mod_count>
+        <sys_mod_count>4</sys_mod_count>
         <sys_name>Onda Telecom – Status de Rede</sys_name>
         <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
         <sys_policy/>
         <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
         <sys_update_name>sp_portal_399d47cc3b155310c0cdb10f23e45ab3</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-17 03:41:42</sys_updated_on>
+        <sys_updated_on>2026-12-17 13:51:12</sys_updated_on>
         <theme display_value="Onda Telecom">82ec8f4c3b155310c0cdb10f23e45a49</theme>
         <title>Onda Telecom – Status de Rede</title>
         <ts_index_group/>

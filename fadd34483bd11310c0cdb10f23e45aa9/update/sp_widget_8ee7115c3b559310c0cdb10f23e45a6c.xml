@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function($scope, spUtil) {
+    var c = this;
+
+    spUtil.recordWatch($scope, 'incident', 'major_incident_state=accepted', function() {
+        c.server.refresh();
+    });
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>$onda-status-fora:   #D64545 !default;&#13;
+$onda-status-normal: #2E9E5B !default;&#13;
+$onda-creme:         #FFF8E1 !default;&#13;
+$brand-primary:      #F5B700 !default;&#13;
+$text-color:         #1F2A37 !default;&#13;
+$onda-cinza:         #5B6573;&#13;
+&#13;
+.onda-status {&#13;
+  max-width: 880px;&#13;
+  margin: 32px auto;&#13;
+  padding: 0 16px;&#13;
+  color: $text-color;&#13;
+}&#13;
+&#13;
+.onda-status__topo h1 {&#13;
+  font-size: 32px;&#13;
+  font-weight: 700;&#13;
+  margin: 0 0 4px;&#13;
+}&#13;
+&#13;
+.onda-status__sub {&#13;
+  color: $onda-cinza;&#13;
+  margin-bottom: 24px;&#13;
+}&#13;
+&#13;
+.onda-status__ok,&#13;
+.onda-status__card {&#13;
+  background: #fff;&#13;
+  border: 1px solid #E3E6EA;&#13;
+  border-radius: 12px;&#13;
+  padding: 20px 24px;&#13;
+  margin-bottom: 16px;&#13;
+}&#13;
+&#13;
+.onda-status__ok {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 16px;&#13;
+  border-left: 6px solid $onda-status-normal;&#13;
+&#13;
+  h2 { font-size: 20px; margin: 0 0 4px; }&#13;
+  p  { margin: 0; color: $onda-cinza; }&#13;
+}&#13;
+&#13;
+.onda-status__card {&#13;
+  border-left: 6px solid $onda-status-fora;&#13;
+}&#13;
+&#13;
+.onda-status__card-topo {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  gap: 12px;&#13;
+  margin-bottom: 16px;&#13;
+&#13;
+  h2 { font-size: 20px; font-weight: 700; margin: 0; flex: 1; }&#13;
+}&#13;
+&#13;
+.onda-status__bolinha {&#13;
+  width: 14px;&#13;
+  height: 14px;&#13;
+  border-radius: 50%;&#13;
+  flex-shrink: 0;&#13;
+}&#13;
+.onda-status__bolinha--ok   { background: $onda-status-normal; }&#13;
+.onda-status__bolinha--fora { background: $onda-status-fora; }&#13;
+&#13;
+.onda-status__selo {&#13;
+  background: $onda-status-fora;&#13;
+  color: #fff;&#13;
+  font-size: 13px;&#13;
+  font-weight: 600;&#13;
+  padding: 4px 12px;&#13;
+  border-radius: 999px;&#13;
+}&#13;
+&#13;
+.onda-status__alerta {&#13;
+  background: $onda-creme;&#13;
+  border: 1px solid $brand-primary;&#13;
+  border-radius: 8px;&#13;
+  padding: 12px 16px;&#13;
+  margin-bottom: 16px;&#13;
+}&#13;
+&#13;
+.onda-status__dados {&#13;
+  display: grid;&#13;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));&#13;
+  gap: 12px;&#13;
+  margin: 0;&#13;
+&#13;
+  dt {&#13;
+    font-size: 12px;&#13;
+    font-weight: 600;&#13;
+    text-transform: uppercase;&#13;
+    letter-spacing: 0.04em;&#13;
+    color: $onda-cinza;&#13;
+  }&#13;
+  dd { margin: 2px 0 0; font-weight: 600; }&#13;
+}&#13;
+&#13;
+.onda-status__mensagem {&#13;
+  margin: 16px 0 0;&#13;
+  padding: 12px 16px;&#13;
+  background: $onda-creme;&#13;
+  border-radius: 8px;&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description>Página de status da rede da Onda Telecom: lista as falhas ativas por região, com serviços afetados, início, previsão de retorno e mensagem pública (US05).</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>onda_status_rede</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Onda - Status da Rede</name>
+        <option_schema/>
+        <public>true</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var utils = new OndaQuedaUtils();
+    var quedasAtivas = new global.OndaStatusPublicoGlobal().listarQuedasAtivas();
+
+    data.quedas = [];
+    data.atualizadoEm = new GlideDateTime().getDisplayValue();
+
+    for (var i = 0; i < quedasAtivas.length; i++) {
+        var queda = quedasAtivas[i];
+        var regioes = utils.obterRegioesAfetadas(queda.sysId);
+        var nomesRegioes = [];
+        var servicos = [];
+        for (var regiaoSysId in regioes) {
+            nomesRegioes.push(regioes[regiaoSysId]);
+            servicos = servicos.concat(buscarOfertas(regiaoSysId));
+        }
+
+        data.quedas.push({
+            regioes: nomesRegioes.join(', '),
+            servicos: servicos.join(', '),
+            inicio: queda.inicio,
+            previsao: queda.previsao,
+            mensagem: queda.mensagem
+        });
+    }
+
+    /** Ofertas de serviço da região (o campo Location da oferta foi preenchido na etapa 1). */
+    function buscarOfertas(regiaoSysId) {
+        var nomes = [];
+        var oferta = new GlideRecord('service_offering');
+        oferta.addQuery('location', regiaoSysId);
+        oferta.orderBy('name');
+        oferta.query();
+        while (oferta.next()) {
+            nomes.push(oferta.getValue('name'));
+        }
+        return nomes;
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 13:44:43</sys_created_on>
+        <sys_id>8ee7115c3b559310c0cdb10f23e45a6c</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Onda - Status da Rede</sys_name>
+        <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+        <sys_update_name>sp_widget_8ee7115c3b559310c0cdb10f23e45a6c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 13:56:59</sys_updated_on>
+        <template><![CDATA[<div class="onda-status">
+  <header class="onda-status__topo">
+    <h1>Status da rede</h1>
+    <p class="onda-status__sub">Atualizado em {{data.atualizadoEm}}</p>
+  </header>
+
+  <!-- Sem falhas -->
+  <section class="onda-status__ok" ng-if="!data.quedas.length">
+    <span class="onda-status__bolinha onda-status__bolinha--ok" aria-hidden="true"></span>
+    <div>
+      <h2>Todos os serviços estão funcionando</h2>
+      <p>Não há falhas de rede em nenhuma região atendida pela Onda Telecom.</p>
+    </div>
+  </section>
+
+  <!-- Com falhas -->
+  <section ng-if="data.quedas.length">
+    <p class="onda-status__alerta" role="status">
+      {{data.quedas.length}} {{data.quedas.length == 1 ? 'falha de rede em andamento' : 'falhas de rede em andamento'}}.
+      Se você mora numa das regiões abaixo, não precisa abrir chamado: já estamos trabalhando nisso.
+    </p>
+
+    <article class="onda-status__card" ng-repeat="q in data.quedas">
+      <div class="onda-status__card-topo">
+        <span class="onda-status__bolinha onda-status__bolinha--fora" aria-hidden="true"></span>
+        <h2>{{q.regioes}}</h2>
+        <span class="onda-status__selo">Fora do ar</span>
+      </div>
+
+      <dl class="onda-status__dados">
+        <div>
+          <dt>Serviços afetados</dt>
+          <dd>{{q.servicos || 'Em análise'}}</dd>
+        </div>
+        <div>
+          <dt>Início</dt>
+          <dd>{{q.inicio}}</dd>
+        </div>
+        <div>
+          <dt>Previsão de retorno</dt>
+          <dd>{{q.previsao || 'Em análise'}}</dd>
+        </div>
+      </dl>
+
+      <p class="onda-status__mensagem" ng-if="q.mensagem">{{q.mensagem}}</p>
+    </article>
+  </section>
+</div>]]></template>
+    </sp_widget>
+</record_update>
