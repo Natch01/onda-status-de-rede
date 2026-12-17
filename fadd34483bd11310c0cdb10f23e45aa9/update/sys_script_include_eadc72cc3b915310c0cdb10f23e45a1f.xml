@@ -20,6 +20,7 @@ OndaQuedaUtils.prototype = {
         this.NIVEL_REGIAO = 2; // Grande São Paulo = nível 1, Zona Norte/Zona Leste = nível 2
         this.LIMITE_DEPENDENTES = 500; // trava de segurança contra relacionamentos em loop
         this.ESTADOS_ENCERRADOS = '6,7,8'; // Resolved, Closed, Canceled: continuam active=true até fechar
+        this.EVENTO_NORMALIZADO = 'x_1863045_onda_sta.servico_normalizado';
     },
 
     /**
@@ -86,6 +87,43 @@ OndaQuedaUtils.prototype = {
             'Major Incident ' + inc.getValue('number') + ' aberto para ' + nomeCi +
             '. Chamados de clientes vinculados: ' + vinculados + '.');
         resultado.vinculados = vinculados;
+        return resultado;
+    },
+
+    /* ===================== Etapa 5 / US06 e US07 - encerramento da queda ===================== */
+
+    /**
+     * Chamada quando um Major Incident é resolvido.
+     * Os chamados filhos a própria plataforma resolve (regra de fábrica);
+     * aqui o equipamento volta a funcionar e cada cliente recebe um aviso.
+     * @param {GlideRecord} mi - o Major Incident resolvido
+     * @returns {object} { equipamento: nome ou null, clientesAvisados: quantidade }
+     */
+    encerrarQueda: function(mi) {
+        var resultado = { equipamento: null, clientesAvisados: 0 };
+
+        // US06: o equipamento que caiu volta para Operational
+        var ci = new GlideRecord('cmdb_ci');
+        if (!mi.cmdb_ci.nil() && ci.get(mi.getValue('cmdb_ci'))) {
+            ci.setValue('operational_status', this.STATUS_OPERATIONAL);
+            ci.update();
+            resultado.equipamento = ci.getValue('name');
+        }
+
+        // US07: um aviso por cliente, mesmo que ele tenha aberto mais de um chamado
+        var avisados = {};
+        var filho = new GlideRecord('incident');
+        filho.addQuery('parent_incident', mi.getUniqueValue());
+        filho.query();
+        while (filho.next()) {
+            var cliente = filho.getValue('caller_id');
+            if (cliente && !avisados[cliente]) {
+                avisados[cliente] = true;
+                // parm1 = quem recebe o e-mail; parm2 = número do Major Incident (só para rastreio)
+                gs.eventQueue(this.EVENTO_NORMALIZADO, filho, cliente, mi.getValue('number'));
+                resultado.clientesAvisados++;
+            }
+        }
         return resultado;
     },
 
@@ -296,13 +334,13 @@ OndaQuedaUtils.prototype = {
         <sys_created_by>admin</sys_created_by>
         <sys_created_on>2026-12-17 02:27:48</sys_created_on>
         <sys_id>eadc72cc3b915310c0cdb10f23e45a1f</sys_id>
-        <sys_mod_count>4</sys_mod_count>
+        <sys_mod_count>5</sys_mod_count>
         <sys_name>OndaQuedaUtils</sys_name>
         <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
         <sys_policy>read</sys_policy>
         <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
         <sys_update_name>sys_script_include_eadc72cc3b915310c0cdb10f23e45a1f</sys_update_name>
         <sys_updated_by>admin</sys_updated_by>
-        <sys_updated_on>2026-12-17 12:40:44</sys_updated_on>
+        <sys_updated_on>2026-12-17 16:29:04</sys_updated_on>
     </sys_script_include>
 </record_update>
