@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_css">
+    <sp_css action="INSERT_OR_UPDATE">
+        <css>/* Cabeçalho da Onda Telecom: logo maior e centralizada */&#13;
+.navbar {&#13;
+  min-height: 86px !important;&#13;
+}&#13;
+&#13;
+.navbar .navbar-brand {&#13;
+  position: absolute;&#13;
+  left: 50%;&#13;
+  transform: translateX(-50%);&#13;
+  height: 86px !important;&#13;
+  padding: 12px 0 8px 0 !important;&#13;
+}&#13;
+&#13;
+.navbar .navbar-brand img,&#13;
+.navbar .navbar-brand .logo {&#13;
+  height: 60px !important;&#13;
+  max-height: 60px !important;&#13;
+  width: auto !important;&#13;
+}&#13;
+&#13;
+.navbar .navbar-nav &gt; li &gt; a {&#13;
+  line-height: 56px;&#13;
+}</css>
+        <name>onda-header</name>
+        <sys_class_name>sp_css</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 03:44:59</sys_created_on>
+        <sys_id>d2ae0b403b555310c0cdb10f23e45acf</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>onda-header</sys_name>
+        <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+        <sys_update_name>sp_css_d2ae0b403b555310c0cdb10f23e45acf</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 03:50:26</sys_updated_on>
+        <turn_off_scss_compilation>false</turn_off_scss_compilation>
+    </sp_css>
+</record_update>

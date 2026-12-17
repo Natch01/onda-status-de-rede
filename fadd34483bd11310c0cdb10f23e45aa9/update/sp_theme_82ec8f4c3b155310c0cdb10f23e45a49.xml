@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_theme">
+    <sp_theme action="INSERT_OR_UPDATE">
+        <css_variables>// Marca&#13;
+$brand-primary:   #F5B700;&#13;
+$brand-success:   #2E9E5B;&#13;
+$brand-warning:   #E07B00;&#13;
+$brand-danger:    #D64545;&#13;
+$brand-info:      #1F2A37;&#13;
+&#13;
+// Textos e links&#13;
+$text-color:          #1F2A37;&#13;
+$link-color:          #9A6B00;&#13;
+$link-hover-color:    #6E4C00;&#13;
+&#13;
+// Botões principais: texto escuro sobre amarelo, para ter contraste&#13;
+$btn-primary-color:   #1F2A37;&#13;
+$btn-primary-bg:      #F5B700;&#13;
+$btn-primary-border:  #D99E00;&#13;
+&#13;
+// Barra de navegação (cabeçalho do portal)&#13;
+$navbar-inverse-bg:               #1F2A37;&#13;
+$navbar-inverse-border:           #1F2A37;&#13;
+$navbar-inverse-link-color:       #FFFFFF;&#13;
+$navbar-inverse-link-hover-color: #F5B700;&#13;
+$navbar-inverse-link-active-color:#F5B700;&#13;
+$navbar-inverse-link-active-bg:   #2B3A4C;&#13;
+&#13;
+// Fundo e painéis&#13;
+$body-bg:                 #FAFAF7;&#13;
+$panel-bg:                #FFFFFF;&#13;
+$panel-primary-heading-bg:#FFF8E1;&#13;
+$panel-primary-text:      #1F2A37;&#13;
+$panel-primary-border:    #F5B700;&#13;
+&#13;
+// Cores de status para usar no widget da página de status (etapa 4)&#13;
+$onda-status-fora:        #D64545;&#13;
+$onda-status-instavel:    #E07B00;&#13;
+$onda-status-normal:      #2E9E5B;&#13;
+$onda-creme:              #FFF8E1;</css_variables>
+        <footer/>
+        <footer_fixed>true</footer_fixed>
+        <header display_value="Stock Header">bf5ec2f2cb10120000f8d856634c9c0c</header>
+        <icon/>
+        <logo>fb0d838c3b155310c0cdb10f23e45afe</logo>
+        <logo_alt_text>Onda Telecom</logo_alt_text>
+        <matching_now_experience_theme/>
+        <name>Onda Telecom</name>
+        <navbar_fixed>true</navbar_fixed>
+        <sys_class_name>sp_theme</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 03:37:46</sys_created_on>
+        <sys_id>82ec8f4c3b155310c0cdb10f23e45a49</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Onda Telecom</sys_name>
+        <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+        <sys_update_name>sp_theme_82ec8f4c3b155310c0cdb10f23e45a49</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 03:43:14</sys_updated_on>
+        <turn_off_scss_compilation>false</turn_off_scss_compilation>
+    </sp_theme>
+    <sys_translated_text action="delete_multiple" query="documentkey=82ec8f4c3b155310c0cdb10f23e45a49"/>
+</record_update>

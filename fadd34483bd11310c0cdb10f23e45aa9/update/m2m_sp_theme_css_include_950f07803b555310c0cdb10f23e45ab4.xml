@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="m2m_sp_theme_css_include">
+    <m2m_sp_theme_css_include action="INSERT_OR_UPDATE">
+        <order/>
+        <sp_css_include display_value="Header Onda">47ee43803b555310c0cdb10f23e45ab9</sp_css_include>
+        <sp_theme display_value="Onda Telecom">82ec8f4c3b155310c0cdb10f23e45a49</sp_theme>
+        <sys_class_name>m2m_sp_theme_css_include</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 03:46:26</sys_created_on>
+        <sys_id>950f07803b555310c0cdb10f23e45ab4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Header Onda.Onda Telecom</sys_name>
+        <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+        <sys_update_name>m2m_sp_theme_css_include_950f07803b555310c0cdb10f23e45ab4</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 03:46:26</sys_updated_on>
+    </m2m_sp_theme_css_include>
+</record_update>

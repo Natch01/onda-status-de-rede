@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_portal">
+    <sp_portal action="INSERT_OR_UPDATE">
+        <alternate_portal/>
+        <communication_channels/>
+        <css_variables/>
+        <dark_theme/>
+        <default>false</default>
+        <embeddable_macroponents/>
+        <enable_ais>false</enable_ais>
+        <enable_certificate_based_authentication>false</enable_certificate_based_authentication>
+        <enable_embeddables>false</enable_embeddables>
+        <enable_favorites>false</enable_favorites>
+        <hide_portal_name>false</hide_portal_name>
+        <homepage display_value="index">46cc384147532100ba13a5554ee49009</homepage>
+        <icon/>
+        <inactive>false</inactive>
+        <kb_knowledge_base/>
+        <kb_knowledge_page/>
+        <login_page/>
+        <logo>7cbd4bcc3b155310c0cdb10f23e45ac2</logo>
+        <logo_alt_text>Onda Telecom – Status de Rede</logo_alt_text>
+        <notfound_page/>
+        <quick_start_config/>
+        <rtl_enabled>false</rtl_enabled>
+        <sc_catalog/>
+        <sc_catalog_page/>
+        <sc_category_page/>
+        <search_application/>
+        <search_results_configuration/>
+        <sp_chat_queue/>
+        <sp_rectangle_menu/>
+        <sys_class_name>sp_portal</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 03:40:35</sys_created_on>
+        <sys_id>399d47cc3b155310c0cdb10f23e45ab3</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_name>Onda Telecom – Status de Rede</sys_name>
+        <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+        <sys_update_name>sp_portal_399d47cc3b155310c0cdb10f23e45ab3</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 03:41:42</sys_updated_on>
+        <theme display_value="Onda Telecom">82ec8f4c3b155310c0cdb10f23e45a49</theme>
+        <title>Onda Telecom – Status de Rede</title>
+        <ts_index_group/>
+        <url_suffix>onda</url_suffix>
+    </sp_portal>
+    <sys_translated_text action="delete_multiple" query="documentkey=399d47cc3b155310c0cdb10f23e45ab3"/>
+    <sys_attachment action="INSERT_OR_UPDATE">
+        <average_image_color>#deb738</average_image_color>
+        <chunk_size_bytes>700000</chunk_size_bytes>
+        <compressed>true</compressed>
+        <content_type>image/png</content_type>
+        <file_name>logo</file_name>
+        <hash>ad162f16152100e2e139c0aa7710e4e18091785aee61389f319e40543df15e97</hash>
+        <image_height>96</image_height>
+        <image_width>270</image_width>
+        <size_bytes>11024</size_bytes>
+        <size_compressed>6806</size_compressed>
+        <state>available</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 03:40:39</sys_created_on>
+        <sys_id>7cbd4bcc3b155310c0cdb10f23e45ac2</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 03:40:39</sys_updated_on>
+        <table_name>ZZ_YYsp_portal</table_name>
+        <table_sys_id>399d47cc3b155310c0cdb10f23e45ab3</table_sys_id>
+    </sys_attachment>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>H4sIAAAAAAAA/w==</data>
+        <length>16</length>
+        <position>0</position>
+        <sys_attachment display_value="logo" sys_id="7cbd4bcc3b155310c0cdb10f23e45ac2">7cbd4bcc3b155310c0cdb10f23e45ac2</sys_attachment>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 03:40:39</sys_created_on>
+        <sys_id>30bd4bcc3b155310c0cdb10f23e45ac3</sys_id>
+    </sys_attachment_doc>
+    <sys_attachment_doc action="INSERT_OR_UPDATE">
+        <data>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</data>
+        <length>9064</length>
+        <position>1</position>
+        <sys_attachment display_value="logo" sys_id="7cbd4bcc3b155310c0cdb10f23e45ac2">7cbd4bcc3b155310c0cdb10f23e45ac2</sys_attachment>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 03:40:39</sys_created_on>
+        <sys_id>f0bd4bcc3b155310c0cdb10f23e45ac3</sys_id>
+    </sys_attachment_doc>
+</record_update>
