@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <callable_outputs/>
+        <copied_from/>
+        <description>Run Server Side Validation Script</description>
+        <display_name>Run Server Side Script</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes/>
+        <order>1</order>
+        <step_config display_value="Run Server Side Script">41de4a935332120028bc29cac2dc349a</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 19:04:41</sys_created_on>
+        <sys_id>dc2162583b9d9310c0cdb10f23e45a5c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Run Server Side Script</sys_name>
+        <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+        <sys_update_name>sys_atf_step_dc2162583b9d9310c0cdb10f23e45a5c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 19:04:41</sys_updated_on>
+        <table/>
+        <test display_value="Onda - US03 Vínculo dos chamados">55f0ae183b9d9310c0cdb10f23e45a9d</test>
+        <timeout/>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="delete_multiple" query="document_key=dc2162583b9d9310c0cdb10f23e45a5c"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>dc2162583b9d9310c0cdb10f23e45a5c</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 19:04:41</sys_created_on>
+        <sys_id>543162583b9d9310c0cdb10f23e45a19</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 19:04:41</sys_updated_on>
+        <value>3.1</value>
+        <variable display_value="Jasmine version">42f2564b73031300440211d8faf6a777</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>dc2162583b9d9310c0cdb10f23e45a5c</document_key>
+        <order>200</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 19:04:41</sys_created_on>
+        <sys_id>983162583b9d9310c0cdb10f23e45a19</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 19:04:41</sys_updated_on>
+        <value>(function(outputs, steps, params, stepResult, assertEqual) {&#13;
+&#13;
+    function buscarPorNome(tabela, nome) {&#13;
+        var gr = new GlideRecord(tabela);&#13;
+        return gr.get('name', nome) ? gr : null;&#13;
+    }&#13;
+&#13;
+    function criarCliente(sobrenome, nomeLocal) {&#13;
+        var u = new GlideRecord('sys_user');&#13;
+        u.initialize();&#13;
+        u.setValue('user_name', 'atf.' + sobrenome.toLowerCase());&#13;
+        u.setValue('first_name', 'ATF');&#13;
+        u.setValue('last_name', sobrenome);&#13;
+        if (nomeLocal) {&#13;
+            u.setValue('location', buscarPorNome('cmn_location', nomeLocal).getUniqueValue());&#13;
+        }&#13;
+        return u.insert();&#13;
+    }&#13;
+&#13;
+    function criarChamado(clienteSysId, categoria, descricao) {&#13;
+        var inc = new GlideRecord('incident');&#13;
+        inc.initialize();&#13;
+        inc.setValue('caller_id', clienteSysId);&#13;
+        inc.setValue('category', categoria);&#13;
+        inc.setValue('short_description', descricao);&#13;
+        var sysId = inc.insert();&#13;
+        var salvo = new GlideRecord('incident');&#13;
+        salvo.get(sysId);&#13;
+        return salvo; // relido do banco, já com o que a Business Rule fez&#13;
+    }&#13;
+&#13;
+    function primeiroCodigoDeResolucao() {&#13;
+        var c = new GlideRecord('sys_choice');&#13;
+        c.addQuery('name', 'incident');&#13;
+        c.addQuery('element', 'close_code');&#13;
+        c.addQuery('inactive', false);&#13;
+        c.orderBy('sequence');&#13;
+        c.setLimit(1);&#13;
+        c.query();&#13;
+        return c.next() ? c.getValue('value') : '';&#13;
+    }&#13;
+&#13;
+    describe('US03 - Vínculo automático dos chamados ao Major Incident', function() {&#13;
+        var utils = new OndaQuedaUtils();&#13;
+&#13;
+        var roteador = buscarPorNome('cmdb_ci_ip_router', 'RT-AGG-ZN-01');&#13;
+        roteador.setValue('operational_status', '1');&#13;
+        roteador.update();&#13;
+        var queda = utils.declararQueda(roteador.getUniqueValue()); // queda na Zona Norte&#13;
+&#13;
+        var clienteSantana = criarCliente('Santana', 'Santana');     // Zona Norte&#13;
+        var clienteTatuape = criarCliente('Tatuape', 'Tatuapé');     // Zona Leste&#13;
+        var clienteSemLocal = criarCliente('SemLocal', null);&#13;
+&#13;
+        it('liga o chamado de rede de um cliente da região afetada', function() {&#13;
+            var inc = criarChamado(clienteSantana, 'network', 'ATF: sem internet');&#13;
+            expect(inc.getValue('parent_incident')).toBe(queda.incidentSysId);&#13;
+        });&#13;
+&#13;
+        it('não liga o chamado de um cliente de outra região', function() {&#13;
+            var inc = criarChamado(clienteTatuape, 'network', 'ATF: sem internet');&#13;
+            expect(inc.parent_incident.nil()).toBe(true);&#13;
+        });&#13;
+&#13;
+        it('não liga o chamado de um cliente sem localização', function() {&#13;
+            var inc = criarChamado(clienteSemLocal, 'network', 'ATF: sem sinal');&#13;
+            expect(inc.parent_incident.nil()).toBe(true);&#13;
+        });&#13;
+&#13;
+        it('não liga um chamado que não é de rede', function() {&#13;
+            var inc = criarChamado(clienteSantana, 'software', 'ATF: aplicativo não abre');&#13;
+            expect(inc.parent_incident.nil()).toBe(true);&#13;
+        });&#13;
+&#13;
+        it('não liga chamados a um Major Incident já resolvido (bug corrigido na etapa 3)', function() {&#13;
+            var mi = new GlideRecord('incident');&#13;
+            mi.get(queda.incidentSysId);&#13;
+            mi.setValue('state', '6');&#13;
+            mi.setValue('close_code', primeiroCodigoDeResolucao());&#13;
+            mi.setValue('close_notes', 'ATF: queda resolvida');&#13;
+            mi.update();&#13;
+&#13;
+            var inc = criarChamado(clienteSantana, 'network', 'ATF: ainda sem internet');&#13;
+            expect(inc.parent_incident.nil()).toBe(true);&#13;
+        });&#13;
+    });&#13;
+&#13;
+})(outputs, steps, params, stepResult, assertEqual);</value>
+        <variable display_value="Test script">989d9e235324220002c6435723dc3484</variable>
+    </sys_variable_value>
+</record_update>

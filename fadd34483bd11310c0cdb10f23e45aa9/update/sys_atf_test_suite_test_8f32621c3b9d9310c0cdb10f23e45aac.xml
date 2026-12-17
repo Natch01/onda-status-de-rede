@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test_suite_test">
+    <sys_atf_test_suite_test action="INSERT_OR_UPDATE">
+        <abort_on_failure>false</abort_on_failure>
+        <order>1</order>
+        <sys_class_name>sys_atf_test_suite_test</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 19:09:31</sys_created_on>
+        <sys_id>8f32621c3b9d9310c0cdb10f23e45aac</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>9b006e943b9d9310c0cdb10f23e45a23</sys_name>
+        <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+        <sys_update_name>sys_atf_test_suite_test_8f32621c3b9d9310c0cdb10f23e45aac</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 19:09:31</sys_updated_on>
+        <test display_value="Onda - US02 Declarar queda">9b006e943b9d9310c0cdb10f23e45a23</test>
+        <test_suite display_value="Onda Status de Rede - Suíte completa">6322eed83b9d9310c0cdb10f23e45a64</test_suite>
+    </sys_atf_test_suite_test>
+</record_update>

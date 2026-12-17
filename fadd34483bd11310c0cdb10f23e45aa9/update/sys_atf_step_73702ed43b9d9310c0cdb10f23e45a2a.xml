@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <callable_outputs/>
+        <copied_from/>
+        <description>Run Server Side Validation Script</description>
+        <display_name>Run Server Side Script</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes/>
+        <order>1</order>
+        <step_config display_value="Run Server Side Script">41de4a935332120028bc29cac2dc349a</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 19:02:13</sys_created_on>
+        <sys_id>73702ed43b9d9310c0cdb10f23e45a2a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Run Server Side Script</sys_name>
+        <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+        <sys_update_name>sys_atf_step_73702ed43b9d9310c0cdb10f23e45a2a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 19:02:13</sys_updated_on>
+        <table/>
+        <test display_value="Onda - US02 Declarar queda">9b006e943b9d9310c0cdb10f23e45a23</test>
+        <timeout/>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="delete_multiple" query="document_key=73702ed43b9d9310c0cdb10f23e45a2a"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>73702ed43b9d9310c0cdb10f23e45a2a</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 19:02:14</sys_created_on>
+        <sys_id>a0a0eed43b9d9310c0cdb10f23e45ac4</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 19:02:14</sys_updated_on>
+        <value>3.1</value>
+        <variable display_value="Jasmine version">42f2564b73031300440211d8faf6a777</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>73702ed43b9d9310c0cdb10f23e45a2a</document_key>
+        <order>200</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 19:02:14</sys_created_on>
+        <sys_id>e0a0eed43b9d9310c0cdb10f23e45ac5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 19:02:14</sys_updated_on>
+        <value>(function(outputs, steps, params, stepResult, assertEqual) {&#13;
+&#13;
+    function buscarPorNome(tabela, nome) {&#13;
+        var gr = new GlideRecord(tabela);&#13;
+        return gr.get('name', nome) ? gr : null;&#13;
+    }&#13;
+&#13;
+    function contarCisAfetados(incSysId) {&#13;
+        var tci = new GlideAggregate('task_ci');&#13;
+        tci.addQuery('task', incSysId);&#13;
+        tci.addAggregate('COUNT');&#13;
+        tci.query();&#13;
+        return tci.next() ? parseInt(tci.getAggregate('COUNT'), 10) : 0;&#13;
+    }&#13;
+&#13;
+    describe('US02 - Declarar queda e abrir o Major Incident', function() {&#13;
+        var utils = new OndaQuedaUtils();&#13;
+&#13;
+        // Preparação: o roteador começa funcionando&#13;
+        var roteador = buscarPorNome('cmdb_ci_ip_router', 'RT-AGG-ZN-01');&#13;
+        roteador.setValue('operational_status', '1');&#13;
+        roteador.update();&#13;
+&#13;
+        var resultado = utils.declararQueda(roteador.getUniqueValue());&#13;
+        var mi = new GlideRecord('incident');&#13;
+        mi.get(resultado.incidentSysId);&#13;
+&#13;
+        it('cria um Major Incident novo, já aceito', function() {&#13;
+            expect(resultado.sucesso).toBe(true);&#13;
+            expect(resultado.criado).toBe(true);&#13;
+            expect(mi.getValue('major_incident_state')).toBe('accepted');&#13;
+        });&#13;
+&#13;
+        it('nasce com prioridade 1, categoria Network e grupo NOC Onda', function() {&#13;
+            expect(mi.getValue('priority')).toBe('1');&#13;
+            expect(mi.getValue('category')).toBe('network');&#13;
+            expect(mi.assignment_group.getDisplayValue()).toBe('NOC Onda');&#13;
+        });&#13;
+&#13;
+        it('adiciona o roteador e os 3 equipamentos que dependem dele como CIs afetados', function() {&#13;
+            expect(contarCisAfetados(mi.getUniqueValue())).toBe(4);&#13;
+        });&#13;
+&#13;
+        it('marca o roteador como Non-Operational', function() {&#13;
+            var atualizado = buscarPorNome('cmdb_ci_ip_router', 'RT-AGG-ZN-01');&#13;
+            expect(atualizado.getValue('operational_status')).toBe('2');&#13;
+        });&#13;
+&#13;
+        it('não abre um segundo Major Incident para o mesmo equipamento', function() {&#13;
+            var segunda = utils.declararQueda(roteador.getUniqueValue());&#13;
+            expect(segunda.criado).toBe(false);&#13;
+            expect(segunda.incidentSysId).toBe(mi.getUniqueValue());&#13;
+        });&#13;
+    });&#13;
+&#13;
+})(outputs, steps, params, stepResult, assertEqual);</value>
+        <variable display_value="Test script">989d9e235324220002c6435723dc3484</variable>
+    </sys_variable_value>
+</record_update>

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <callable_outputs/>
+        <copied_from/>
+        <description>Run Server Side Validation Script</description>
+        <display_name>Run Server Side Script</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes/>
+        <order>1</order>
+        <step_config display_value="Run Server Side Script">41de4a935332120028bc29cac2dc349a</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 19:08:43</sys_created_on>
+        <sys_id>91e1a6d83b9d9310c0cdb10f23e45ace</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Run Server Side Script</sys_name>
+        <sys_package display_value="Onda Status de Rede" source="x_1863045_onda_sta">fadd34483bd11310c0cdb10f23e45aa9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Onda Status de Rede">fadd34483bd11310c0cdb10f23e45aa9</sys_scope>
+        <sys_update_name>sys_atf_step_91e1a6d83b9d9310c0cdb10f23e45ace</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 19:08:43</sys_updated_on>
+        <table/>
+        <test display_value="Onda - US06 e US07 Encerramento">3fc1e2d83b9d9310c0cdb10f23e45ac0</test>
+        <timeout/>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="delete_multiple" query="document_key=91e1a6d83b9d9310c0cdb10f23e45ace"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>91e1a6d83b9d9310c0cdb10f23e45ace</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 19:08:43</sys_created_on>
+        <sys_id>a312e6d83b9d9310c0cdb10f23e45a17</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 19:08:43</sys_updated_on>
+        <value>3.1</value>
+        <variable display_value="Jasmine version">42f2564b73031300440211d8faf6a777</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>91e1a6d83b9d9310c0cdb10f23e45ace</document_key>
+        <order>200</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 19:08:43</sys_created_on>
+        <sys_id>e712e6d83b9d9310c0cdb10f23e45a17</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 19:08:43</sys_updated_on>
+        <value>(function(outputs, steps, params, stepResult, assertEqual) {&#13;
+&#13;
+    var EVENTO = 'x_1863045_onda_sta.servico_normalizado';&#13;
+&#13;
+    function buscarPorNome(tabela, nome) {&#13;
+        var gr = new GlideRecord(tabela);&#13;
+        return gr.get('name', nome) ? gr : null;&#13;
+    }&#13;
+&#13;
+    function criarCliente(sobrenome, nomeLocal) {&#13;
+        var u = new GlideRecord('sys_user');&#13;
+        u.initialize();&#13;
+        u.setValue('user_name', 'atf.' + sobrenome.toLowerCase());&#13;
+        u.setValue('first_name', 'ATF');&#13;
+        u.setValue('last_name', sobrenome);&#13;
+        u.setValue('email', 'atf.' + sobrenome.toLowerCase() + '@onda.example');&#13;
+        u.setValue('location', buscarPorNome('cmn_location', nomeLocal).getUniqueValue());&#13;
+        return u.insert();&#13;
+    }&#13;
+&#13;
+    function criarChamado(clienteSysId, descricao) {&#13;
+        var inc = new GlideRecord('incident');&#13;
+        inc.initialize();&#13;
+        inc.setValue('caller_id', clienteSysId);&#13;
+        inc.setValue('category', 'network');&#13;
+        inc.setValue('short_description', descricao);&#13;
+        return inc.insert();&#13;
+    }&#13;
+&#13;
+    function primeiroCodigoDeResolucao() {&#13;
+        var c = new GlideRecord('sys_choice');&#13;
+        c.addQuery('name', 'incident');&#13;
+        c.addQuery('element', 'close_code');&#13;
+        c.addQuery('inactive', false);&#13;
+        c.orderBy('sequence');&#13;
+        c.setLimit(1);&#13;
+        c.query();&#13;
+        return c.next() ? c.getValue('value') : '';&#13;
+    }&#13;
+&#13;
+    describe('US06 e US07 - Encerramento da queda', function() {&#13;
+        var utils = new OndaQuedaUtils();&#13;
+&#13;
+        var roteador = buscarPorNome('cmdb_ci_ip_router', 'RT-AGG-ZN-01');&#13;
+        roteador.setValue('operational_status', '1');&#13;
+        roteador.update();&#13;
+        var queda = utils.declararQueda(roteador.getUniqueValue());&#13;
+&#13;
+        var cliente = criarCliente('Encerramento', 'Santana');&#13;
+        var chamado1 = criarChamado(cliente, 'ATF: sem internet');&#13;
+        criarChamado(cliente, 'ATF: continuo sem internet'); // mesmo cliente, segundo chamado&#13;
+&#13;
+        // Resolve o Major Incident, como o NOC faria no formulário&#13;
+        var mi = new GlideRecord('incident');&#13;
+        mi.get(queda.incidentSysId);&#13;
+        mi.setValue('state', '6');&#13;
+        mi.setValue('close_code', primeiroCodigoDeResolucao());&#13;
+        mi.setValue('close_notes', 'ATF: equipamento substituído');&#13;
+        mi.update();&#13;
+&#13;
+        it('devolve o roteador para Operational', function() {&#13;
+            var atualizado = buscarPorNome('cmdb_ci_ip_router', 'RT-AGG-ZN-01');&#13;
+            expect(atualizado.getValue('operational_status')).toBe('1');&#13;
+        });&#13;
+&#13;
+        it('resolve os chamados filhos junto com o Major Incident (regra de fábrica)', function() {&#13;
+            var filho = new GlideRecord('incident');&#13;
+            filho.get(chamado1);&#13;
+            expect(filho.getValue('state')).toBe('6');&#13;
+        });&#13;
+&#13;
+        it('dispara um único aviso para o cliente, mesmo com dois chamados', function() {&#13;
+            var ev = new GlideAggregate('sysevent');&#13;
+            ev.addQuery('name', EVENTO);&#13;
+            ev.addQuery('parm1', cliente);&#13;
+            ev.addAggregate('COUNT');&#13;
+            ev.query();&#13;
+            ev.next();&#13;
+            expect(parseInt(ev.getAggregate('COUNT'), 10)).toBe(1);&#13;
+        });&#13;
+    });&#13;
+&#13;
+})(outputs, steps, params, stepResult, assertEqual);</value>
+        <variable display_value="Test script">989d9e235324220002c6435723dc3484</variable>
+    </sys_variable_value>
+</record_update>
